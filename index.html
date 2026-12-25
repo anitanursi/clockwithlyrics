@@ -20,13 +20,17 @@ body{display:flex;flex-direction:column;text-align:center;padding:calc(env(safe-
 #lyrics.plain p{color:#ddd}
 nav{display:flex;gap:10px;justify-content:center;align-items:center;color:#8a9a95}
 button{background:#14201c;color:#7df9d0;border:0;border-radius:10px;padding:10px 16px;font-size:16px}
+nav[hidden]{display:none}
+nav{margin-left:52px;min-height:44px}
+#moon{position:fixed;left:16px;bottom:calc(env(safe-area-inset-bottom) + 12px);width:44px;height:44px;padding:0;border-radius:50%;font-size:22px;color:#fff;background:#1a1a1a}
 </style>
 </head>
 <body>
 <div id="clock">--:--</div>
 <div id="song">Menunggu lagu…</div>
 <div id="lyrics"></div>
-<nav>
+<button id="moon" aria-label="Atur kecepatan lirik">☾</button>
+<nav hidden>
 <button id="minus">Lirik lebih lambat</button>
 <span id="off"></span>
 <button id="plus">Lirik lebih cepat</button>
@@ -42,6 +46,7 @@ function shift(d){offset=Math.round((offset+d)*10)/10;try{localStorage.setItem('
 $('minus').onclick=()=>shift(-.5);
 $('plus').onclick=()=>shift(.5);
 showOffset();
+$('moon').onclick=()=>{const n=document.querySelector('nav');n.hidden=!n.hidden};
 
 function tick(){
   $('clock').textContent=new Date().toLocaleTimeString('en-GB');
